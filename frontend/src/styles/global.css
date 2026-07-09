@@ -1,0 +1,388 @@
+/* =========================
+   THEME VARIABLES
+   ========================= */
+
+/* DARK MODE (DEFAULT) */
+:root {
+  --bg-main: #0b0b0b;
+  --bg-panel: #111;
+  --border-main: #1f1f1f;
+  --text-main: #eaeaea;
+  --text-muted: #b5b5b5;
+  --gold: #d4af37;
+}
+
+/* LIGHT MODE – ENTERPRISE SAFE */
+body[data-theme="light"] {
+  --bg-main: #f2f3f5;      /* page background */
+  --bg-panel: #fafafa;    /* cards & panels */
+  --border-main: #d6d6d6;
+  --text-main: #1f1f1f;
+  --text-muted: #606060;
+  --gold: #b08a00;
+}
+
+/* ===============================
+   RESET & BASE
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.25);
+}
+
+body {
+background-color: var(--bg-main);
+color: var(--text-main);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* ===============================
+   FORM CONTROLS – GOLD THEME
+================================ */
+
+.gold-input,
+.gold-select,
+textarea {
+background: var(--bg-panel);
+border: 1px solid var(--border-main);
+color: var(--text-main);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.gold-input::placeholder,
+textarea::placeholder {
+  color: #8a8a8a;
+}
+
+.gold-input:focus,
+.gold-select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 1px #d4af37;
+}
+
+/* Prevent browser white autofill */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0px 1000px #0b0b0b inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+
+button {
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Primary */
+.gold-btn {
+  background: linear-gradient(135deg, #d4af37, #b8962e);
+  color: #000;
+  border: none;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.gold-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Secondary */
+.ghost-btn {
+  background: transparent;
+border: 1px solid var(--border-main);
+color: var(--text-muted);
+  padding: 10px 16px;
+}
+
+.ghost-btn:hover {
+  border-color: #555;
+  color: #fff;
+}
+
+/* ===============================
+   PANEL & SECTION SPACING
+================================ */
+
+.panel {
+  margin-bottom: 28px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-main);
+  border-radius: 12px;
+}
+
+/* ===============================
+   LIST ROWS (Projects / Assets / Findings)
+================================ */
+
+.project-row,
+.asset-row,
+.finding-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-main);
+  cursor: pointer;
+}
+
+.project-row:hover,
+.asset-row:hover,
+.finding-row:hover {
+  background: rgba(212, 175, 55, 0.04);
+}
+
+.project-sub,
+.asset-sub,
+.finding-sub {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+/* ===============================
+   CHECKBOX GROUPS
+================================ */
+
+.checkbox-group {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #ddd;
+}
+
+/* ===============================
+   BACK BUTTON
+================================ */
+
+.back-btn {
+  background: transparent;
+  border: 1px solid #d4af37;
+  color: #d4af37;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.back-btn:hover {
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* ===============================
+   HEADINGS
+================================ */
+
+h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ===============================
+   TABLE-LIKE FILTER BARS (Findings)
+================================ */
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+/* ===============================
+   ASSET POLISH
+================================ */
+
+/* Asset row card */
+.asset-row {
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid #1f1f1f;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.015),
+    rgba(0, 0, 0, 0.15)
+  );
+  margin-bottom: 12px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.asset-row:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  background: linear-gradient(
+    180deg,
+    rgba(212, 175, 55, 0.05),
+    rgba(0, 0, 0, 0.2)
+  );
+}
+
+/* Asset meta line */
+.asset-sub {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+/* Pills */
+.pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Scope pills */
+.pill-scope-in {
+  background: rgba(46, 160, 67, 0.15);
+  color: #3fb950;
+}
+
+.pill-scope-out {
+  background: rgba(248, 81, 73, 0.15);
+  color: #ff7b72;
+}
+
+/* Auth pill */
+.pill-auth {
+  background: rgba(212, 175, 55, 0.18);
+  color: #d4af37;
+}
+
+/* Header actions */
+.asset-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+/* =========================
+   GLOBAL MODAL (CVSS)
+   ========================= */
+
+.modal-overlay {
+  position: fixed;        /* 🔒 locks to viewport */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-panel {
+  background: #0b0b0b;
+  border: 1px solid #2a2a2a;     /* subtle enterprise border */
+  border-radius: 14px;
+
+  width: 90%;
+  max-width: 1000px;
+  max-height: 85vh;
+
+  padding: 28px;
+
+  overflow-y: auto;
+
+  /* enterprise shadow (no glow) */
+  box-shadow:
+  0 4px 12px rgba(0, 0, 0, 0.08),
+  inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+/* =========================
+   CVSS MODAL – FIELD LAYOUT
+   ========================= */
+
+.cvss-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.cvss-field {
+  background: #111;
+  border: 1px solid #1f1f1f;
+  border-radius: 10px;
+  padding: 14px 14px 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.cvss-field:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+  background: #121212;
+}
+
+.cvss-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cfcfcf;
+  letter-spacing: 0.2px;
+}
+
+/* =========================
+   CVSS SUMMARY (SCORE + VECTOR)
+   ========================= */
+
+.cvss-summary {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #1f1f1f;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+

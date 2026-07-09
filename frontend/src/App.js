@@ -1,0 +1,112 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useState, useEffect } from "react";
+
+import api from "./api/client";
+
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Projects from "./pages/Projects";
+import Assets from "./pages/Assets";
+import Findings from "./pages/Findings";
+import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
+import Users from "./pages/Users";
+
+import ProtectedRoute from "./routes/ProtectedRoute";
+
+function App() {
+  const [user, setUser] = useState(null);
+  const [loadingUser, setLoadingUser] = useState(true);
+
+  // 🔐 Restore session on refresh
+  useEffect(() => {
+    api
+      .get("/auth/me")
+      .then((res) => {
+        setUser(res.data);
+        setLoadingUser(false);
+      })
+      .catch(() => {
+        setUser(null);
+        setLoadingUser(false);
+      });
+  }, []);
+
+  if (loadingUser) {
+    return <div style={{ padding: 40 }}>Loading...</div>;
+  }
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login setUser={setUser} />} />
+
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute user={user}>
+              <Dashboard user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/projects"
+          element={
+            <ProtectedRoute user={user}>
+              <Projects user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/projects/:projectId/assets"
+          element={
+            <ProtectedRoute user={user}>
+              <Assets user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/assets/:assetId/findings"
+          element={
+            <ProtectedRoute user={user}>
+              <Findings user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute user={user}>
+              <Profile user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
+<Route
+  path="/settings"
+  element={
+    <ProtectedRoute user={user} loading={loadingUser}>
+  <Settings user={user} />
+</ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/settings/users"
+  element={
+    <ProtectedRoute user={user} loading={loadingUser}>
+      <Users user={user} />
+    </ProtectedRoute>
+  }
+/>
+
+
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;

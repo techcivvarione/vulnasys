@@ -1,3 +1,4 @@
+from datetime import datetime
 from pydantic import BaseModel
 from typing import Optional
 
@@ -30,6 +31,9 @@ class AssetOut(BaseModel):
     authentication_required: bool
     in_scope: bool
     notes: Optional[str]
+
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
 
     class Config:
         from_attributes = True

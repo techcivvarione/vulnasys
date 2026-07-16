@@ -9,7 +9,7 @@ class Finding(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     asset_id: Mapped[int] = mapped_column(
-        ForeignKey("assets.id", ondelete="CASCADE")
+        ForeignKey("assets.id", ondelete="CASCADE"), index=True
     )
 
     title: Mapped[str] = mapped_column(String(200), nullable=False)
@@ -20,10 +20,19 @@ class Finding(Base):
     impact: Mapped[str] = mapped_column(Text, nullable=True)
     evidence: Mapped[str] = mapped_column(Text, nullable=True)
 
+    # Classification metadata. These were previously accepted by the
+    # FindingUpdate schema and silently discarded (no matching columns) --
+    # fixed as part of Phase 1 (audit Section 2.5 / 17.1).
+    cwe_id: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    owasp_category: Mapped[str | None] = mapped_column(String(100), nullable=True)
+
     created_by: Mapped[int] = mapped_column(
-        ForeignKey("users.id")
+        ForeignKey("users.id"), index=True
     )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
     )

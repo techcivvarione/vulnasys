@@ -1,3 +1,4 @@
+from datetime import datetime
 from pydantic import BaseModel
 
 class FindingCreate(BaseModel):
@@ -14,6 +15,10 @@ class FindingOut(BaseModel):
     title: str
     severity: str
     status: str
+    cwe_id: str | None = None
+    owasp_category: str | None = None
+    created_at: datetime
+    updated_at: datetime
 
     class Config:
         from_attributes = True

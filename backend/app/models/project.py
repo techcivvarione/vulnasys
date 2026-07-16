@@ -17,7 +17,7 @@ class Project(Base):
     start_date: Mapped[Date] = mapped_column(Date)
     end_date: Mapped[Date] = mapped_column(Date, nullable=True)
 
-    # ✅ NEW METADATA (ALL OPTIONAL)
+    # NEW METADATA (ALL OPTIONAL)
     client_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
     report_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
     engagement_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
@@ -28,7 +28,10 @@ class Project(Base):
     team_lead: Mapped[str | None] = mapped_column(String(100), nullable=True)
     project_owner: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
-    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
     )

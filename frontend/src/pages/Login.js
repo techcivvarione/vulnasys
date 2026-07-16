@@ -6,28 +6,33 @@ export default function Login({ setUser }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
     try {
-      // 1️⃣ Login (sets HTTP-only session cookie)
-      await api.post("/auth/login", null, {
-        params: { email, password },
-      });
+      // Fix (audit Section 6.1 / 8): credentials now travel as a JSON
+      // request body instead of URL query parameters.
+      await api.post("/auth/login", { email, password });
 
-      // 2️⃣ Fetch logged-in user/session info
-      // ✅ THIS IS THE CORRECT ENDPOINT
       const res = await api.get("/auth/me");
       setUser(res.data);
 
-      // 3️⃣ Redirect to dashboard PAGE (frontend route)
-      navigate("/");
+      // Fresh/rotated accounts must set a real password before doing
+      // anything else -- ProtectedRoute also enforces this, but redirect
+      // straight there to skip a bounce through "/".
+      if (res.data.must_set_password) {
+        navigate("/set-password");
+      } else {
+        navigate("/");
+      }
     } catch (err) {
       console.error("Login failed", err);
-      alert("Invalid email or password");
+      setError("Invalid email or password");
     } finally {
       setLoading(false);
     }
@@ -65,12 +70,12 @@ export default function Login({ setUser }) {
         </h2>
 
         <input
-  value={email}
-  onChange={(e) => setEmail(e.target.value)}
-  placeholder="Email (@civvarione.com)"
-  required
-  style={inputStyle}
-/>
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email (@civvarione.com)"
+          required
+          style={inputStyle}
+        />
 
         <input
           type="password"
@@ -81,13 +86,19 @@ export default function Login({ setUser }) {
           style={inputStyle}
         />
 
+        {error && (
+          <div style={{ color: "#ff7b72", fontSize: 13, marginBottom: 12 }}>
+            {error}
+          </div>
+        )}
+
         <button
           type="submit"
           disabled={loading}
           style={{
             width: "100%",
             padding: 12,
-            marginTop: 16,
+            marginTop: 4,
             borderRadius: 6,
             border: "none",
             cursor: loading ? "not-allowed" : "pointer",

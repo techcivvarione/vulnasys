@@ -2,26 +2,34 @@ import { colors } from "../theme/tokens";
 
 export default function DonutChart({ severity }) {
   const total =
-    severity.Critical +
-    severity.High +
-    severity.Medium +
-    severity.Low;
+    (severity.Critical || 0) +
+    (severity.High || 0) +
+    (severity.Medium || 0) +
+    (severity.Low || 0) +
+    (severity.Info || 0);
 
   if (total === 0) {
     return <div style={{ color: colors.textMuted }}>No data</div>;
   }
 
   const data = [
-    { value: severity.Critical, color: colors.critical },
-    { value: severity.High, color: colors.high },
-    { value: severity.Medium, color: colors.medium },
-    { value: severity.Low, color: colors.low },
+    { value: severity.Critical || 0, color: colors.critical },
+    { value: severity.High || 0, color: colors.high },
+    { value: severity.Medium || 0, color: colors.medium },
+    { value: severity.Low || 0, color: colors.low },
+    { value: severity.Info || 0, color: colors.info },
   ];
 
   let cumulative = 0;
 
+  const summary = `Severity breakdown: ${severity.Critical || 0} critical, ${
+    severity.High || 0
+  } high, ${severity.Medium || 0} medium, ${severity.Low || 0} low, ${
+    severity.Info || 0
+  } info, out of ${total} total.`;
+
   return (
-    <svg width="180" height="180" viewBox="0 0 36 36">
+    <svg width="180" height="180" viewBox="0 0 36 36" role="img" aria-label={summary}>
       <circle
         cx="18"
         cy="18"

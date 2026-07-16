@@ -15,8 +15,12 @@ export default function TrendChart({ points }) {
     })
     .join(" ");
 
+  const summary = `Trend over ${points.length} periods, ranging from ${Math.min(
+    ...points
+  )} to ${max}.`;
+
   return (
-    <svg viewBox="0 0 100 100" width="100%" height="120">
+    <svg viewBox="0 0 100 100" width="100%" height="120" role="img" aria-label={summary}>
       <path
         d={path}
         fill="none"

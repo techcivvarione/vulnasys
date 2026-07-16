@@ -14,6 +14,7 @@ export const colors = {
   high: "#fa8c16",
   medium: "#fadb14",
   low: "#52c41a",
+  info: "#5b9bd5",
 };
 
 export const spacing = {

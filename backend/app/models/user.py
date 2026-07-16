@@ -1,4 +1,5 @@
-from sqlalchemy import String, ForeignKey, Boolean
+from datetime import datetime
+from sqlalchemy import String, ForeignKey, Boolean, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 
@@ -34,6 +35,14 @@ class User(Base):
     role_id: Mapped[int] = mapped_column(
         ForeignKey("roles.id"),
         nullable=False,
+        index=True,
     )
 
     role = relationship("Role")
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+    )

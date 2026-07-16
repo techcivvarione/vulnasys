@@ -133,7 +133,7 @@ export default function Header({ user, setUser }) {
             >
               <div style={{ color: colors.text }}>{user?.username}</div>
               <div style={{ color: colors.textMuted, marginTop: 2 }}>
-                {user?.role?.name}
+                {user?.role}
               </div>
             </div>
 

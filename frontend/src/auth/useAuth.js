@@ -22,10 +22,11 @@ export default function useAuth() {
   }, []);
 
   const login = async (email, password) => {
-    await api.post("/auth/login", null, {
-      params: { email, password }, // ✅ EMAIL, not username
-    });
-    await fetchMe(); // ✅ always sync user state
+    // Fix (audit Section 6.1 / 8): credentials now go in the JSON body,
+    // not the URL query string, so they never end up in access logs or
+    // browser history.
+    await api.post("/auth/login", { email, password });
+    await fetchMe(); // always sync user state
   };
 
   const logout = async () => {

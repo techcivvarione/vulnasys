@@ -2,16 +2,12 @@ from fastapi import Depends, Request, HTTPException
 from sqlalchemy.orm import Session as DBSession
 from datetime import datetime
 
-from app.db.session import SessionLocal
+from app.db.session import get_db
 from app.models.session import Session as UserSession
 from app.models.user import User
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+__all__ = ["get_db", "get_current_user", "get_optional_current_user"]
+
 
 def get_current_user(request: Request, db: DBSession = Depends(get_db)) -> User:
     session_id = request.cookies.get("vulnasys_session")

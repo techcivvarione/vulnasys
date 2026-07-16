@@ -1,18 +1,10 @@
-from app.db.session import engine
-from app.db.base import Base
+from app.db.migrate import run_migrations
 from app.db.bootstrap import ensure_default_admin
-from app.models import (
-    user,
-    role,
-    session,
-    project,
-    asset,
-    asset_user,
-    finding,
-)
 
 def init_db():
-    Base.metadata.create_all(bind=engine)
+    # Schema is now owned entirely by Alembic (audit Section 2.3 / 17.2).
+    run_migrations()
+
     from app.db.session import SessionLocal
 
     db = SessionLocal()

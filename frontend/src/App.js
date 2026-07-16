@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import api from "./api/client";
 
 import Login from "./pages/Login";
+import SetNewPassword from "./pages/SetNewPassword";
 import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import Assets from "./pages/Assets";
@@ -11,6 +12,8 @@ import Findings from "./pages/Findings";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import Users from "./pages/Users";
+import Clients from "./pages/Clients";
+import ClientDetail from "./pages/ClientDetail";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 
@@ -40,6 +43,15 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login setUser={setUser} />} />
+
+        <Route
+          path="/set-password"
+          element={
+            <ProtectedRoute user={user} loading={loadingUser}>
+              <SetNewPassword user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/"
@@ -73,6 +85,24 @@ function App() {
           element={
             <ProtectedRoute user={user}>
               <Findings user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/clients"
+          element={
+            <ProtectedRoute user={user}>
+              <Clients user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/clients/:clientId"
+          element={
+            <ProtectedRoute user={user}>
+              <ClientDetail user={user} setUser={setUser} />
             </ProtectedRoute>
           }
         />

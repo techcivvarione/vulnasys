@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vulnasys
+      POSTGRES_PASSWORD: vulnasys_dev_only_change_me
+      POSTGRES_DB: vulnasys
+    ports:
+      - "5432:5432"
+    volumes:
+      - vulnasys_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vulnasys"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: development
+      DEBUG: "false"
+      DATABASE_URL: postgresql+psycopg://vulnasys:vulnasys_dev_only_change_me@postgres:5432/vulnasys
+      COOKIE_SECURE: "false" # set true behind HTTPS in staging/production
+      CORS_ORIGINS: http://localhost:3000
+      CSRF_ENFORCE: "false" # flip to true once the frontend's CSRF header is verified end to end
+      RATE_LIMIT_ENFORCE: "false"
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        REACT_APP_API_URL: http://localhost:8000
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  vulnasys_pg_data:

@@ -7,6 +7,7 @@ import useAuth from "../auth/useAuth";
 const icons = {
   dashboard: "▣",
   projects: "📁",
+  clients: "🏢",
   reports: "📊",
   settings: "⚙",
   collapse: "⫷",
@@ -162,6 +163,36 @@ export default function Sidebar() {
           )}
           <Icon>{icons.projects}</Icon>
           {!collapsed && "Projects"}
+        </Link>
+
+        {/* Clients */}
+        <Link
+          to="/clients"
+          style={navItemStyle(isActive("/clients"), collapsed)}
+          onMouseEnter={(e) => {
+            if (!isActive("/clients"))
+              e.currentTarget.style.background = "#121212";
+          }}
+          onMouseLeave={(e) => {
+            if (!isActive("/clients"))
+              e.currentTarget.style.background = "transparent";
+          }}
+        >
+          {isActive("/clients") && (
+            <span
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 8,
+                bottom: 8,
+                width: 3,
+                borderRadius: 4,
+                background: colors.gold,
+              }}
+            />
+          )}
+          <Icon>{icons.clients}</Icon>
+          {!collapsed && "Clients"}
         </Link>
 
         {/* Reports */}

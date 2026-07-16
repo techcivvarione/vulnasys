@@ -70,7 +70,7 @@ export default function Profile({ user, setUser }) {
 
           <div>
             <strong>Role</strong>
-            <div className="project-sub">{me?.role?.name}</div>
+            <div className="project-sub">{me?.role}</div>
           </div>
         </div>
       </Panel>

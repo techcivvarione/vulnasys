@@ -1,6 +1,6 @@
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
-import { colors, spacing } from "../theme/tokens";
+import { spacing } from "../theme/tokens";
 
 export default function DashboardLayout({ children, user, setUser }) {
   return (

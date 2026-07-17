@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Panel from "../components/Panel";
 import { colors, spacing, radius } from "../theme/tokens";
@@ -44,7 +44,6 @@ const TABS = [
 
 export default function ClientDetail({ user, setUser }) {
   const { clientId } = useParams();
-  const navigate = useNavigate();
   const isElevated = FULL_ACCESS_ROLES.includes(user?.role);
 
   const [client, setClient] = useState(null);

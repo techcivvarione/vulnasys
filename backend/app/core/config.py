@@ -47,6 +47,15 @@ class Settings(BaseSettings):
     # Bootstrap admin (used only on first boot, when no users exist yet)
     DEFAULT_ADMIN_EMAIL: str = "admin@civvarione.com"
 
+    # File uploads (Module 4 -- Asset Screenshots/Evidence). Local disk
+    # storage, validated extension + size limits enforced at the service
+    # layer (app/services/assets/screenshot_service.py,
+    # evidence_service.py). Served back out through an authenticated
+    # FileResponse endpoint, never a public static mount, so the existing
+    # Asset RBAC applies to every download the same as every other read.
+    UPLOAD_DIR: str = "./uploads"
+    MAX_UPLOAD_SIZE_BYTES: int = 10 * 1024 * 1024  # 10 MB
+
     @property
     def cors_origins_list(self) -> list[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]

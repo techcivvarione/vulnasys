@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../api/client";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -7,16 +7,6 @@ import Panel from "../components/Panel";
 /* SAFE CONSTANTS */
 const SEVERITIES = ["Low", "Medium", "High", "Critical"];
 const STATUSES = ["Open", "Fixed", "Retest"];
-const CVSS_METRICS = {
-  AV: ["N", "A", "L", "P"], // Attack Vector
-  AC: ["L", "H"],          // Attack Complexity
-  PR: ["N", "L", "H"],     // Privileges Required
-  UI: ["N", "R"],          // User Interaction
-  S: ["U", "C"],           // Scope
-  C: ["N", "L", "H"],      // Confidentiality
-  I: ["N", "L", "H"],      // Integrity
-  A: ["N", "L", "H"],      // Availability
-};
 
 /* UI-ONLY (NO BACKEND SUBMIT) */
 const EASE_OF_EXPLOITATION = ["Low", "Medium", "High"];
@@ -74,15 +64,15 @@ useEffect(() => {
   };
 }, [showCvssModal]);
 
-  const loadFindings = () => {
+  const loadFindings = useCallback(() => {
     api.get(`/findings?asset_id=${assetId}`).then((res) => {
       setFindings(res.data);
     });
-  };
+  }, [assetId]);
 
   useEffect(() => {
     loadFindings();
-  }, [assetId]);
+  }, [loadFindings]);
 
   const filtered = findings.filter((f) => {
     if (severityFilter !== "All" && f.severity !== severityFilter) return false;

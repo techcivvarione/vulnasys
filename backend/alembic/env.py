@@ -16,6 +16,23 @@ from app.db.base import Base
 # Import every model so Base.metadata is fully populated for autogenerate.
 from app.models import user, role, session, project, asset, asset_user, finding, audit_log  # noqa: F401
 from app.models import client, client_contact, client_note, client_tag  # noqa: F401
+from app.models import (  # noqa: F401
+    project_team_member,
+    project_milestone,
+    project_checklist_item,
+    project_comment,
+    project_scope_exception,
+)
+from app.models import (  # noqa: F401
+    asset_technology,
+    asset_service,
+    asset_endpoint,
+    asset_parameter,
+    asset_authentication,
+    asset_screenshot,
+    asset_evidence,
+    asset_note,
+)
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)

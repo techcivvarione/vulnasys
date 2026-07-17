@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../api/client";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -7,6 +7,16 @@ import Panel from "../components/Panel";
 /* SAFE CONSTANTS */
 const ASSET_TYPES = ["Web", "API", "Mobile", "Cloud", "Network"];
 const ENVIRONMENTS = ["Prod", "UAT", "Dev"];
+
+/* Module 4 -- Business Criticality pill coloring, matches the tone
+   convention used throughout the Asset Workspace (see
+   pages/AssetWorkspace/shared.js criticalityTone). */
+const CRITICALITY_COLOR = {
+  Critical: "#ff4d4f",
+  High: "#fa8c16",
+  Medium: "#fadb14",
+  Low: "#52c41a",
+};
 
 export default function Assets({ user, setUser }) {
   const { projectId } = useParams();
@@ -27,15 +37,15 @@ export default function Assets({ user, setUser }) {
   const [inScope, setInScope] = useState(true);
   const [notes, setNotes] = useState("");
 
-  const loadAssets = () => {
+  const loadAssets = useCallback(() => {
     api.get(`/assets?project_id=${projectId}`).then((res) => {
       setAssets(res.data);
     });
-  };
+  }, [projectId]);
 
   useEffect(() => {
     loadAssets();
-  }, [projectId]);
+  }, [loadAssets]);
 
   const createAsset = async (e) => {
     e.preventDefault();
@@ -188,27 +198,59 @@ export default function Assets({ user, setUser }) {
           <div
   key={a.id}
   className="asset-row"
-  onClick={() => navigate(`/assets/${a.id}/findings`)}
+  onClick={() => navigate(`/assets/${a.id}`)}
+  style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}
 >
-  <strong>{a.name}</strong>
+  <div>
+    <strong>{a.name}</strong>
 
-  <div className="asset-sub">
-    <span>{a.asset_type}</span>
-    <span>•</span>
-    <span>{a.environment}</span>
+    <div className="asset-sub">
+      <span>{a.asset_type}</span>
+      <span>•</span>
+      <span>{a.environment}</span>
 
-    <span
-      className={`pill ${
-        a.in_scope ? "pill-scope-in" : "pill-scope-out"
-      }`}
-    >
-      {a.in_scope ? "In Scope" : "Out of Scope"}
-    </span>
+      <span
+        className={`pill ${
+          a.in_scope ? "pill-scope-in" : "pill-scope-out"
+        }`}
+      >
+        {a.in_scope ? "In Scope" : "Out of Scope"}
+      </span>
 
-    {a.authentication_required && (
-      <span className="pill pill-auth">Auth</span>
-    )}
+      {a.authentication_required && (
+        <span className="pill pill-auth">Auth</span>
+      )}
+
+      {a.business_criticality && (
+        <span
+          className="pill"
+          style={{
+            borderColor: CRITICALITY_COLOR[a.business_criticality] || "#9a9a9a",
+            color: CRITICALITY_COLOR[a.business_criticality] || "#9a9a9a",
+          }}
+        >
+          {a.business_criticality}
+        </span>
+      )}
+
+      {a.status && <span className="pill">{a.status}</span>}
+
+      {a.owner_username && (
+        <span style={{ color: "#9a9a9a", fontSize: 12 }}>Owner: {a.owner_username}</span>
+      )}
+    </div>
   </div>
+
+  <button
+    className="ghost-btn"
+    onClick={(e) => {
+      e.stopPropagation();
+      navigate(`/assets/${a.id}/findings`);
+    }}
+    style={{ flexShrink: 0 }}
+  >
+    Findings &rarr;
+  </button>
 </div>
         ))}
       </Panel>

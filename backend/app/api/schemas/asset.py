@@ -32,6 +32,16 @@ class AssetOut(BaseModel):
     in_scope: bool
     notes: Optional[str]
 
+    # Module 4 additions -- purely additive, so any caller written against
+    # the pre-Module-4 contract keeps working unchanged (it just ignores
+    # these fields). owner_username is hydrated by the router via a
+    # batched lookup (app/repositories/assets/core_repository.py
+    # batch_usernames), never a per-row query.
+    business_criticality: Optional[str] = None
+    owner_id: Optional[int] = None
+    owner_username: Optional[str] = None
+    status: Optional[str] = None
+
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 

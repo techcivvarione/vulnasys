@@ -8,12 +8,14 @@ import SetNewPassword from "./pages/SetNewPassword";
 import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import Assets from "./pages/Assets";
+import AssetWorkspace from "./pages/AssetWorkspace";
 import Findings from "./pages/Findings";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import Users from "./pages/Users";
 import Clients from "./pages/Clients";
 import ClientDetail from "./pages/ClientDetail";
+import ProjectDetail from "./pages/ProjectDetail";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 
@@ -72,6 +74,15 @@ function App() {
         />
 
         <Route
+          path="/projects/:projectId"
+          element={
+            <ProtectedRoute user={user}>
+              <ProjectDetail user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="/projects/:projectId/assets"
           element={
             <ProtectedRoute user={user}>
@@ -85,6 +96,15 @@ function App() {
           element={
             <ProtectedRoute user={user}>
               <Findings user={user} setUser={setUser} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/assets/:assetId"
+          element={
+            <ProtectedRoute user={user}>
+              <AssetWorkspace user={user} setUser={setUser} />
             </ProtectedRoute>
           }
         />
